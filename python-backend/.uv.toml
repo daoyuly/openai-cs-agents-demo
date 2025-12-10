@@ -1,0 +1,12 @@
+[uv]
+# 设置Python版本
+python = "3.9"
+
+[uv.sync]
+# 同步时保持锁定文件
+keep-lockfile = true
+
+[uv.install]
+# 安装选项
+no-deps = false
+upgrade = false 

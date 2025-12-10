@@ -29,12 +29,35 @@ Alternatively, you can set the `OPENAI_API_KEY` environment variable in an `.env
 
 ### Install dependencies
 
-Install the dependencies for the backend by running the following commands:
+#### Option 1: Using uv (Recommended)
+
+This project now uses [uv](https://github.com/astral-sh/uv) for fast Python package management. Install uv first:
+
+```bash
+# Install uv
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Or using pip
+pip install uv
+```
+
+Then install the backend dependencies:
+
+```bash
+cd python-backend
+uv sync
+```
+
+This will create a virtual environment and install all dependencies automatically.
+
+#### Option 2: Using pip (Legacy)
+
+If you prefer to use pip, you can still install dependencies the traditional way:
 
 ```bash
 cd python-backend
 python -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
@@ -54,6 +77,10 @@ You can either run the backend independently if you want to use a separate UI, o
 From the `python-backend` folder, run:
 
 ```bash
+# Using uv
+uv run python -m uvicorn api:app --reload --port 8000
+
+# Or using pip (if you used the legacy method)
 python -m uvicorn api:app --reload --port 8000
 ```
 
@@ -70,6 +97,36 @@ npm run dev
 The frontend will be available at: [http://localhost:3000](http://localhost:3000)
 
 This command will also start the backend.
+
+## Development with uv
+
+### Adding new dependencies
+
+```bash
+cd python-backend
+uv add package-name
+```
+
+### Adding development dependencies
+
+```bash
+cd python-backend
+uv add --dev package-name
+```
+
+### Running scripts
+
+```bash
+cd python-backend
+uv run python script.py
+```
+
+### Updating dependencies
+
+```bash
+cd python-backend
+uv sync --upgrade
+```
 
 ## Customization
 
@@ -130,3 +187,15 @@ You are welcome to open issues or submit PRs to improve this app, however, pleas
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+# 一键初始化（推荐）
+./setup.sh
+
+# 或手动安装依赖
+uv sync
+
+# 开发模式运行
+make dev
+
+# 添加依赖
+make add
